@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB ELDORIA SMP</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;600&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:#02020b;color:#fff;overflow-x:hidden;scroll-behavior:smooth;}
+
+    /* Background Particles */
+    #particles-js{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;background:#02020b;}
+
+    /* Shooting star effect */
+    .shooting-star{
+      position:fixed;width:2px;height:80px;background:linear-gradient(180deg,transparent,#0ff);
+      top:-100px;animation:fall 5s linear infinite;z-index:-1;opacity:0.7;
+    }
+    @keyframes fall{to{transform:translateY(120vh) translateX(200px) rotate(25deg);opacity:0;}}
+
+    /* Hero */
+    .hero{height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:0 20px;}
+    .hero h1{ font-size:4.8rem;font-family:'Orbitron',sans-serif;color:#0ff;
+      text-shadow:0 0 15px #0ff,0 0 40px #08f;position:relative; }
+    .glitch::before,.glitch::after{
+      content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+      color:#0ff;clip:rect(0,900px,0,0);
+    }
+    .glitch::before{animation:glitchTop 2s infinite linear;}
+    .glitch::after{animation:glitchBottom 2s infinite linear;}
+    @keyframes glitchTop{0%{clip:rect(0,9999px,0,0);}50%{clip:rect(0,9999px,100%,0);}100%{clip:rect(0,9999px,0,0);}}
+    @keyframes glitchBottom{0%{clip:rect(0,9999px,0,0);}50%{clip:rect(100%,9999px,100%,0);}100%{clip:rect(0,9999px,0,0);}}
+    .typing{font-size:1.6rem;color:#fff;text-shadow:0 0 10px #0ff;height:35px;margin-top:10px;}
+
+    .buttons{margin-top:40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+    .btn{
+      padding:14px 30px;border:none;border-radius:40px;cursor:pointer;
+      font-weight:600;font-size:1.1rem;transition:0.4s;transform-style:preserve-3d;
+      background:linear-gradient(45deg,#0ff,#08f);color:#000;box-shadow:0 0 25px #0ff;
+    }
+    .btn:hover{transform:scale(1.1) rotateX(8deg);background:#fff;color:#0ff;box-shadow:0 0 35px #0ff;}
+
+    /* Stats */
+    .stats{padding:90px 20px;text-align:center;background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);}
+    .stats h2{font-size:2.8rem;margin-bottom:50px;color:#0ff;font-family:'Orbitron',sans-serif;}
+    .stat-box{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;}
+    .stat{
+      background:rgba(255,255,255,0.05);padding:35px 60px;border-radius:20px;
+      font-size:1.5rem;box-shadow:0 0 25px rgba(0,255,255,0.3);transition:0.4s;
+    }
+    .stat:hover{transform:translateY(-8px) scale(1.05);box-shadow:0 0 40px rgba(0,255,255,0.7);}
+
+    /* Features */
+    .features{padding:90px 20px;text-align:center;}
+    .features h2{font-size:2.8rem;color:#0ff;font-family:'Orbitron',sans-serif;margin-bottom:50px;}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+    .card{
+      background:rgba(255,255,255,0.05);backdrop-filter:blur(15px);
+      border-radius:20px;padding:35px;transition:0.4s;opacity:0;transform:translateY(30px);
+    }
+    .card.visible{opacity:1;transform:translateY(0);transition:all 0.8s ease;}
+    .card:hover{transform:translateY(-12px) scale(1.05) rotateY(5deg);box-shadow:0 0 25px rgba(0,255,255,0.7);}
+    .card h3{margin-bottom:15px;color:#0ff;font-size:1.6rem;}
+
+    /* Gallery */
+    .gallery{padding:90px 20px;background:rgba(255,255,255,0.03);}
+    .gallery h2{text-align:center;font-size:2.8rem;color:#0ff;margin-bottom:50px;font-family:'Orbitron',sans-serif;}
+    .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
+    .photos img{width:100%;border-radius:15px;cursor:pointer;transition:0.4s;}
+    .photos img:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(0,255,255,0.6);}
+
+    /* Lightbox */
+    .lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);
+      display:none;align-items:center;justify-content:center;z-index:1000;}
+    .lightbox img{max-width:90%;max-height:90%;border-radius:15px;box-shadow:0 0 25px #0ff;}
+    .lightbox.active{display:flex;}
+
+    /* Footer */
+    footer{background:#02020b;text-align:center;padding:30px;}
+    footer p{color:#aaa;}
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="shooting-star" style="left:20%;animation-delay:1s"></div>
+  <div class="shooting-star" style="left:60%;animation-delay:3s"></div>
+  <div class="shooting-star" style="left:80%;animation-delay:5s"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="glitch" data-text="Server Minecraft Ultra">ELDORIA SMP</h1>
+    <div class="typing" id="typing"></div>
+    <div class="buttons">
+      <button class="btn" onclick="copyIP()">Copy IP Server</button>
+      <a href="https://discord.gg/SsSWTbW9" target="_blank"><button class="btn">Join Discord</button></a>
+      <a href="https://chat.whatsapp.com/INh2CgMBjJ6G87XlJEruku" target="_blank"><button class="btn">Join WhatsApp</button></a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <h2>Status Server</h2>
+    <div class="stat-box">
+      <div class="stat">⏱ Uptime: 98%</div>
+      <div class="stat">⚡ TPS: 20.0</div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <h2>Fitur Ultra Premium</h2>
+    <div class="cards">
+      <div class="card"><h3>⚡ Survival Realistis</h3><p>Dengan sistem ekonomi, cuaca dinamis, dan gameplay imersif.</p></div>
+      <div class="card"><h3>🏰 Build Spektakuler</h3><p>Map custom yang dirancang pro builder, bikin mata terpesona.</p></div>
+      <div class="card"><h3>🎉 Event Esports</h3><p>Turnamen & event rutin layaknya kompetisi besar.</p></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery">
+    <h2>Galeri Komunitas</h2>
+    <div class="photos">
+      <img src="foto3.png" alt="Foto 1">
+      <img src="foto1.png" alt="Foto 2">
+      <img src="foto7.png" alt="Foto 3">
+      <img src="foto8.png" alt="Foto 4">
+      <img src="foto6.png" alt="Foto 5">
+      <img src="foto4.png" alt="Foto 6">
+      <img src="foto9.png" alt="Foto 7">
+      <img src="foto5.png" alt="Foto 8">
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Preview">
+  </div>
+
+  <footer>
+    <p>&copy; 2025 ELDORIA SMP | Powered by ELDORIA SMP</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script>
+    // Particles
+    particlesJS("particles-js",{
+      "particles":{"number":{"value":100},"color":{"value":"#0ff"},"shape":{"type":"circle"},
+      "opacity":{"value":0.6},"size":{"value":3},"move":{"enable":true,"speed":1.5}}
+    });
+
+    // Typing effect
+    const texts=["Survival Realistis","Event Esports","Komunitas Solid","Build Spektakuler"];
+    let count=0,index=0,currentText="",letter="";
+    (function type(){
+      if(count===texts.length){count=0;}
+      currentText=texts[count];
+      letter=currentText.slice(0,++index);
+      document.getElementById("typing").textContent=letter;
+      if(letter.length===currentText.length){count++;index=0;setTimeout(type,1500);}
+      else{setTimeout(type,120);}
+    }());
+
+    // Copy IP
+    function copyIP(){
+      navigator.clipboard.writeText("eldoriasmp.biz.id");
+      alert("✅ IP Server berhasil dicopy!");
+    }
+
+    // Card scroll animation
+    const cards=document.querySelectorAll('.card');
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('visible');}
+      });
+    },{threshold:0.2});
+    cards.forEach(card=>observer.observe(card));
+
+    // Lightbox
+    const photos=document.querySelectorAll('.photos img');
+    const lightbox=document.getElementById('lightbox');
+    const lightboxImg=lightbox.querySelector('img');
+    photos.forEach(img=>{
+      img.addEventListener('click',()=>{
+        lightbox.classList.add('active');
+        lightboxImg.src=img.src;
+      });
+    });
+    lightbox.addEventListener('click',()=>lightbox.classList.remove('active'));
+  </script>
+</body>
+</html>
